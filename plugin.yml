@@ -1,0 +1,24 @@
+name: AstraRegions
+main: astraregions\Main
+version: 1.1.0
+api: [5.0.0]
+author: xzz11222
+description: "GUI region protection with RU/EN localization | Защита регионов через GUI с поддержкой RU/EN"
+load: POSTWORLD
+license: AstraAuthX Non-Sale License 1.1
+commands:
+  rg:
+    description: "Region management | Управление регионами"
+    usage: "/rg [pos1|pos2|create|delete|list|info|here|flag|flagall|reload]"
+    aliases: [region, regions]
+    permission: astraregions.command
+permissions:
+  astraregions.command:
+    default: true
+    description: "Allows using /rg and the region GUI"
+  astraregions.admin:
+    default: op
+    description: "Allows managing and deleting any region, ignoring limits"
+  astraregions.bypass:
+    default: op
+    description: "Ignore region flags"
