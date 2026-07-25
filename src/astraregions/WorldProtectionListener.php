@@ -32,7 +32,8 @@ final class WorldProtectionListener implements Listener{
 		if($position === null){
 			return;
 		}
-		$regions = $this->main->regions()->inWorld($position->getWorld()->getFolderName());
+		$worldName = $position->getWorld()->getFolderName();
+		$regions = $this->main->regions()->inWorld($worldName);
 		if(count($regions) === 0){
 			return;
 		}
@@ -42,7 +43,7 @@ final class WorldProtectionListener implements Listener{
 			$blockPos = $block->getPosition();
 			$protected = false;
 			foreach($regions as $region){
-				if($region->contains($blockPos) && ($region->getFlag(Flags::TNT) || $region->getFlag(Flags::BUILD) || $region->getFlag(Flags::BREAK))){
+				if($region->contains($blockPos, $worldName) && ($region->getFlag(Flags::TNT) || $region->getFlag(Flags::BUILD) || $region->getFlag(Flags::BREAK))){
 					$protected = true;
 					break;
 				}
